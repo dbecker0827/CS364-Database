@@ -11,6 +11,7 @@ public class Database {
 
     private String url = "jdbc:mysql://138.49.184.206:3306/";	// URL for server
     private String dbName = "becker2280_GuitarShop";				// TODO: set to your dbName on the server
+    //private String dbName = "zoellick9794_a4";
     private String username = "zoellick9794"; 						// TODO: your username on the server
     private String password; 									// your password on the server, set in constructor for privacy
     private Connection connection;								// connection object for running queries
@@ -31,10 +32,11 @@ public class Database {
         try {
             url = url + dbName + "?";
             System.out.println(url);
+            Class.forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(url, username, password);
             System.out.println("Connection succesful");
 
-        } catch (SQLException e) {
+        } catch (SQLException | ClassNotFoundException e) {
             System.out.println("Cannot connect!");
             System.out.println(e);
         }
@@ -50,5 +52,23 @@ public class Database {
         } catch (SQLException e) {
             System.out.println("Cannot disconnect!");
         }
+    }
+
+    public Customer getCustomerByID(int id) throws SQLException {
+        String query = "SELECT * FROM Customer WHERE Customer_ID = ?";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        stmt.setInt(1, id);
+        ResultSet results = stmt.executeQuery();
+        Customer c = null;
+
+        if(results.next()){
+            int res_ID = results.getInt("Customer_ID");
+            String res_FName = results.getString("Customer_Fname");
+            String res_LName = results.getString("Customer_Lname");
+            String res_address = results.getString("Customer_StreetAddress");
+
+            c = new Customer(res_ID, res_FName, res_LName, res_address);
+        }
+        return c;
     }
 }
