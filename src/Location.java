@@ -6,9 +6,13 @@ public class Location {
     private Employee[] Employees;
     private Guitar[] Inventory;
 
+    public Location(int location_ID, String location_StreetAddress) {
+        Location_ID = location_ID;
+        Location_StreetAddress = location_StreetAddress;
+    }
+
     public Location(String location_StreetAddress) {
         Location_StreetAddress = location_StreetAddress;
-
     }
 
     public void setManager(Employee emp){

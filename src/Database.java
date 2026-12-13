@@ -54,6 +54,8 @@ public class Database {
         }
     }
 
+    //simple get functions
+
     public Customer getCustomerByID(int id) throws SQLException {
         String query = "SELECT * FROM Customer WHERE Customer_ID = ?";
         PreparedStatement stmt = connection.prepareStatement(query);
@@ -70,5 +72,41 @@ public class Database {
             c = new Customer(res_ID, res_FName, res_LName, res_address);
         }
         return c;
+    }
+
+    //todo: we need to handle managers
+    public Location getLocationByID(int id) throws SQLException {
+        String query = "SELECT * FROM Location WHERE Location_ID = ?";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        stmt.setInt(1, id);
+        ResultSet results = stmt.executeQuery();
+        Location l = null;
+
+        if(results.next()){
+            int res_ID = results.getInt("Location_ID");
+            String res_Address = results.getString("Location_StreetAddress");
+
+            l = new Location(res_ID, res_Address);
+        }
+        return l;
+    }
+
+    public Employee getEmployeeByID(int id) throws SQLException {
+        String query = "SELECT * FROM Employee WHERE Employee_ID = ?";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        stmt.setInt(1, id);
+        ResultSet results = stmt.executeQuery();
+        Employee e = null;
+
+        if(results.next()){
+            int res_ID = results.getInt("Employee_ID");
+            String res_FName = results.getString("Employee_Fname");
+            String res_LName = results.getString("Employee_Lname");
+            float res_Salary = results.getFloat("Employee_Salary");
+            int res_Location_ID = results.getInt("Location_ID");
+
+            e = new Employee(res_ID, res_FName, res_LName, res_Salary, res_Location_ID);
+        }
+        return e;
     }
 }
