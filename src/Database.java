@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 
 public class Database {
 
@@ -72,6 +73,44 @@ public class Database {
             c = new Customer(res_ID, res_FName, res_LName, res_address);
         }
         return c;
+    }
+
+    public ArrayList<Customer> getAllCustomers() throws SQLException {
+        ArrayList<Customer> customers = new ArrayList<>();
+
+        String query = "SELECT * FROM Customer";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        ResultSet results = stmt.executeQuery();
+
+        while (results.next()) {
+            Customer customer = new Customer(
+                    results.getInt("Customer_ID"),
+                    results.getString("Customer_FName"),
+                    results.getString("Customer_LName"),
+                    results.getString("Customer_StreetAddress")
+            );
+            customers.add(customer);
+
+        }
+        return customers;
+    }
+
+    public ArrayList<Location> getAllLocations() throws SQLException {
+        ArrayList<Location> locations = new ArrayList<>();
+
+        String query = "SELECT * FROM Location";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        ResultSet results = stmt.executeQuery();
+
+        while (results.next()) {
+            Location location = new Location(
+                    results.getInt("Location_ID"),
+                    results.getString("Location_StreetAddress")
+            );
+            locations.add(location);
+
+        }
+        return locations;
     }
 
     //todo: we need to handle managers

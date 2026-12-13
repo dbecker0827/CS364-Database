@@ -1,3 +1,6 @@
+import javax.swing.*;
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello, World!");
@@ -5,9 +8,18 @@ public class Main {
         db.connect();
         System.out.println("Attempting to get a customer\n");
 
+
+        ArrayList<Customer> Customers = new ArrayList<>();
+        ArrayList<Location> Locations = new ArrayList<>();
+
+
+
         try{
-            Customer c = db.getCustomerByID(1);
-            System.out.println(c.ToString());
+
+            Customers = db.getAllCustomers();
+            System.out.println(Customers.size());
+            Locations = db.getAllLocations();
+            System.out.println(Locations.size());
         } catch(Exception e){
             System.out.println(e.getMessage());
         }
@@ -16,5 +28,7 @@ public class Main {
 
 
         db.disconnect();
+
+        SwingUtilities.invokeLater(() -> new GUI());
     }
 }
