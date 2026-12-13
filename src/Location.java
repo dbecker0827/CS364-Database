@@ -3,11 +3,26 @@ public class Location {
     private String Location_StreetAddress;
     private Employee Manager;
 
+    private Employee[] Employees;
+    private Guitar[] Inventory;
+
     public Location(String location_StreetAddress) {
         Location_StreetAddress = location_StreetAddress;
+
     }
 
     public void setManager(Employee emp){
         this.Manager = emp;
+    }
+    public Employee getManager(){
+        return this.Manager;
+    }
+
+    public String getLocation_StreetAddress() {
+        return Location_StreetAddress;
+    }
+
+    public void setLocation_StreetAddress(String location_StreetAddress) {
+        Location_StreetAddress = location_StreetAddress;
     }
 }
