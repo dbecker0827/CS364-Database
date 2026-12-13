@@ -1,3 +1,5 @@
+package dbClasses;
+
 public class Guitar {
     private int Guitar_ID;
     private float Guitar_Price;

@@ -1,3 +1,5 @@
+package dbClasses;
+
 import java.time.LocalDate;
 
 public class Invoice {

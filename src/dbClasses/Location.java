@@ -1,3 +1,5 @@
+package dbClasses;
+
 public class Location {
     private int Location_ID;
     private String Location_StreetAddress;

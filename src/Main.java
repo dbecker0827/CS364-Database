@@ -1,3 +1,8 @@
+import GuiStuff.GUI;
+import dbClasses.Customer;
+import dbClasses.Database;
+import dbClasses.Location;
+
 import javax.swing.*;
 import java.util.ArrayList;
 
@@ -26,9 +31,9 @@ public class Main {
 
 
 
+        SwingUtilities.invokeLater(() -> new GUI(db));
+        //db.disconnect();
 
-        db.disconnect();
 
-        SwingUtilities.invokeLater(() -> new GUI());
     }
 }

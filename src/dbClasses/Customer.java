@@ -1,3 +1,5 @@
+package dbClasses;
+
 public class Customer {
     private int Customer_ID;
     private String Customer_FName;

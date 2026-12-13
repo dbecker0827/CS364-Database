@@ -1,3 +1,5 @@
+package dbClasses;
+
 public class Model {
     private int ModelID;
     private String Model_Name;

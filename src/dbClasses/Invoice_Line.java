@@ -1,3 +1,5 @@
+package dbClasses;
+
 public class Invoice_Line {
     private int Invoice_Line_ID;
     private Invoice invoice;

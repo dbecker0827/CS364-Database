@@ -1,11 +1,10 @@
+package dbClasses;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class Database {
@@ -18,7 +17,7 @@ public class Database {
     private Connection connection;								// connection object for running queries
 
     /**
-     * Constructor for the Database class.
+     * Constructor for the dbClasses.Database class.
      * Set the password for the user in this function.
      */
     public Database() {
