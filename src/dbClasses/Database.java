@@ -147,4 +147,30 @@ public class Database {
         }
         return e;
     }
+
+	public ArrayList<Employee> getEmployeesByLocation(int locationID) throws SQLException {
+		ArrayList<Employee> employees = new ArrayList<>();
+		String query = "SELECT * FROM Employee WHERE Location_ID = ?";
+
+		try (PreparedStatement stmt = connection.prepareStatement(query);) {
+			stmt.setInt(1, locationID);
+
+			try (ResultSet results = stmt.executeQuery()) {
+				while (results.next()) {
+					Employee employee = new Employee(
+							results.getInt("Employee_ID"),
+							results.getString("Employee_FName"),
+							results.getString("employee_LName"),
+							results.getFloat("Employee_Salary"),
+							results.getInt("Location_ID")
+					);
+					employees.add(employee);
+				}
+
+			}
+			return employees;
+		}
+	}
+
+
 }

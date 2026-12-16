@@ -13,6 +13,10 @@ public class Location {
         Location_StreetAddress = location_StreetAddress;
     }
 
+	public int getLocation_ID() {
+        return Location_ID;
+	}
+
     public Location(String location_StreetAddress) {
         Location_StreetAddress = location_StreetAddress;
     }

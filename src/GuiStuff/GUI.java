@@ -2,10 +2,12 @@ package GuiStuff;
 
 import dbClasses.Location;
 import dbClasses.Database;
+import dbClasses.Employee;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.sql.SQLException;
 
 public class GUI extends JFrame {
     private Database db;
@@ -29,6 +31,9 @@ public class GUI extends JFrame {
 
             for(Location l : locations){
                 LocationCard card = new LocationCard(l);
+
+				card.addActionListener(e -> showEmployees(l));
+
                 locationPanel.add(card);
             }
 
@@ -42,6 +47,28 @@ public class GUI extends JFrame {
 
 
 
+
+
         setVisible(true);
     }
+
+	private void showEmployees(Location location) {
+		try {
+			ArrayList<Employee> employees = db.getEmployeesByLocation(location.getLocation_ID());
+
+			StringBuilder message = new StringBuilder();
+
+			for (Employee emp : employees){
+				message.append(emp.getEmployee_FName())
+						.append("")
+						.append(emp.getEmployee_LName())
+						.append("\n");
+			}
+
+			JOptionPane.showMessageDialog(this, message.toString());
+
+		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage());
+		}
+	}
 }
