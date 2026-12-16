@@ -172,5 +172,19 @@ public class Database {
 		}
 	}
 
+	public void addEmployee(Employee employee) throws SQLException {
+		String query = "INSERT INTO Employee " +
+				"(Employee_FName, Employee_LName, Employee_Salary, Location_ID) " +
+				"VALUES (?, ?, ?, ?)";
 
+		try (PreparedStatement stmt = connection.prepareStatement(query)) {
+
+			stmt.setString(1, employee.getEmployee_FName());
+			stmt.setString(2, employee.getEmployee_LName());
+			stmt.setFloat(3, employee.getEmployee_Salary());
+			stmt.setInt(4, employee.getLocation_ID());
+
+			stmt.executeUpdate();
+		}
+	}
 }

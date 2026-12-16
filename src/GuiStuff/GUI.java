@@ -10,65 +10,130 @@ import java.util.ArrayList;
 import java.sql.SQLException;
 
 public class GUI extends JFrame {
-    private Database db;
+	private Database db;
 
-    public GUI(Database db) {
-        this.db = db;
-        setTitle("Guitar Store Management");
-        setSize(800, 600);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+	public GUI(Database db) {
+		this.db = db;
+		setTitle("Guitar Store Management");
+		setSize(800, 600);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setLocationRelativeTo(null);
 
-        JPanel locationPanel = new JPanel();
+		JPanel locationPanel = new JPanel();
 
-        locationPanel.setLayout(new GridLayout(0,3,15,15));
+		locationPanel.setLayout(new GridLayout(0, 3, 15, 15));
 
-        locationPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+		locationPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        ArrayList<Location> locations = null;
-        try{
-            locations = db.getAllLocations();
+		ArrayList<Location> locations = null;
+		try {
+			locations = db.getAllLocations();
 
-            for(Location l : locations){
-                LocationCard card = new LocationCard(l);
+			for (Location l : locations) {
+				LocationCard card = new LocationCard(l);
 
 				card.addActionListener(e -> showEmployees(l));
 
-                locationPanel.add(card);
-            }
+				locationPanel.add(card);
+			}
 
-            add(new JScrollPane(locationPanel));
-
-
-
-        }catch(Exception e){
-            System.out.println(e.getMessage());
-        }
+			add(new JScrollPane(locationPanel));
 
 
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
 
 
-
-        setVisible(true);
-    }
+		setVisible(true);
+	}
 
 	private void showEmployees(Location location) {
 		try {
 			ArrayList<Employee> employees = db.getEmployeesByLocation(location.getLocation_ID());
 
-			StringBuilder message = new StringBuilder();
+			String[] columns = {"ID", "First Name", "Last Name", "Salary"};
 
-			for (Employee emp : employees){
-				message.append(emp.getEmployee_FName())
-						.append("")
-						.append(emp.getEmployee_LName())
-						.append("\n");
+			Object[][] data = new Object[employees.size()][4];
+
+			for (int i = 0; i < employees.size(); i++) {
+				Employee emp = employees.get(i);
+
+				data[i][0] = emp.getEmployee_ID();
+				data[i][1] = emp.getEmployee_FName();
+				data[i][2] = emp.getEmployee_LName();
+				data[i][3] = emp.getEmployee_Salary();
 			}
 
-			JOptionPane.showMessageDialog(this, message.toString());
+			JTable table = new JTable(data, columns);
+			table.setDefaultEditor(Object.class, null);
+
+			String[] options = {"Add Employee", "Close"};
+
+			int choice = JOptionPane.showOptionDialog(
+					this,
+					new JScrollPane(table),
+					location.getLocation_StreetAddress(),
+					JOptionPane.DEFAULT_OPTION,
+					JOptionPane.PLAIN_MESSAGE,
+					null, options, options[0]);
+
+			if (choice == 0) {
+				addEmployee(location);
+			}
 
 		} catch (SQLException e) {
 			JOptionPane.showMessageDialog(this, e.getMessage());
+		}
+	}
+
+	private void addEmployee(Location location) {
+		JTextField firstName = new JTextField();
+		JTextField lastName = new JTextField();
+		JTextField salary = new JTextField();
+
+		JPanel panel = new JPanel(new GridLayout(0, 2));
+
+		panel.add(new JLabel("First Name"));
+		panel.add(firstName);
+
+		panel.add(new JLabel("Last Name"));
+		panel.add(lastName);
+
+		panel.add(new JLabel("Salary"));
+		panel.add(salary);
+
+		int result = JOptionPane.showConfirmDialog(
+				this,
+				panel,
+				"add Employee",
+				JOptionPane.OK_CANCEL_OPTION);
+
+		if (result == JOptionPane.OK_OPTION) {
+			try {
+				String fName = firstName.getText().trim();
+				String lName = lastName.getText().trim();
+				float pay = Float.parseFloat(salary.getText());
+
+				if (fName.isEmpty() || lName.isEmpty() || pay < 0) {
+					JOptionPane.showMessageDialog(this, "Invalid employee Info");
+					return;
+				}
+
+				Employee employee = new Employee(fName, lName, pay, location.getLocation_ID());
+
+				db.addEmployee(employee);
+
+				JOptionPane.showMessageDialog(this, "Employee Added Successfully");
+
+
+			} catch (NumberFormatException e) {
+
+				JOptionPane.showMessageDialog(this, "Invalid employee Info");
+
+			} catch (SQLException e) {
+				JOptionPane.showMessageDialog(this, e.getMessage());
+			}
 		}
 	}
 }
