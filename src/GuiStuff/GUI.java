@@ -1,5 +1,6 @@
 package GuiStuff;
 
+import dbClasses.Guitar;
 import dbClasses.Location;
 import dbClasses.Database;
 import dbClasses.Employee;
@@ -71,7 +72,7 @@ public class GUI extends JFrame {
 			table.setColumnSelectionAllowed(false);
 			table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-			String[] options = {"Add Employee", "Edit Employee", "Close"};
+			String[] options = {"Add Employee", "Edit Employee", "Add Guitar", "Close"};
 
 			int choice = JOptionPane.showOptionDialog(
 					this,
@@ -93,11 +94,62 @@ public class GUI extends JFrame {
 
 				Employee employee = employees.get(selectedRow);
 				editEmployee(employee);
+			} else if(choice == 2){
+				addGuitar(location);
 			}
 
 		} catch (SQLException e) {
 			JOptionPane.showMessageDialog(this, e.getMessage());
 		}
+	}
+
+	private void addGuitar(Location location){
+
+		//Text fields for the needed fields, location is implied.
+		JTextField GuitarPrice = new JTextField();
+		JTextField GuitarCondition = new JTextField();
+		JTextField GuitarStatus = new JTextField();
+		JTextField GuitarModelID = new JTextField();
+
+		JPanel panel = new JPanel(new GridLayout(0, 2));
+
+		panel.add(new JLabel("Guitar Price"));
+		panel.add(GuitarPrice);
+
+		panel.add(new JLabel("Guitar Condition"));
+		panel.add(GuitarCondition);
+
+		panel.add(new JLabel("Guitar Status"));
+		panel.add(GuitarStatus);
+
+		panel.add(new JLabel("Guitar ModelID"));
+		panel.add(GuitarModelID);
+
+		int result = JOptionPane.showConfirmDialog(
+				this,
+				panel,
+				"add Guitar",
+				JOptionPane.OK_CANCEL_OPTION);
+
+		if(result == JOptionPane.OK_OPTION){
+			try{
+				float price = Float.parseFloat(GuitarPrice.getText());
+				String condition = GuitarCondition.getText();
+				String status = GuitarStatus.getText();
+				int model = Integer.parseInt(GuitarModelID.getText());
+				int loc = location.getLocation_ID();
+				Guitar guitar = new Guitar(price, condition, status, model, loc);
+
+				db.addGuitar(guitar);
+
+				JOptionPane.showMessageDialog(this, "Guitar Added Successfully");
+
+
+			}catch(Exception e){
+				System.out.println(e.getMessage());
+			}
+		}
+
 	}
 
 	private void addEmployee(Location location) {

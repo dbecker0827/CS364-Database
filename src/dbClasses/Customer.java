@@ -29,6 +29,18 @@ public class Customer {
         return this.Customer_ID;
     }
 
+    public String getCustomer_FName() {
+        return Customer_FName;
+    }
+
+    public String getCustomer_LName() {
+        return Customer_LName;
+    }
+
+    public String getCustomer_StreetAddress() {
+        return Customer_StreetAddress;
+    }
+
     public String ToString(){
         return String.format("ID: %s\nFName: %s\nLName: %s\nAddress: %s\n", this.Customer_ID, this.Customer_FName, this.Customer_LName, this.Customer_StreetAddress);
     }

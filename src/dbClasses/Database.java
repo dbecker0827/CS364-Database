@@ -171,6 +171,20 @@ public class Database {
 			return employees;
 		}
 	}
+    public void addGuitar(Guitar guitar) throws SQLException{
+        String query = "INSERT INTO Guitar " +
+                "(Guitar_Price, Guitar_Condition, Guitar_Status, ModelID, Location_ID)" +
+                "VALUES (?, ?, ?, ?, ?)";
+        try(PreparedStatement stmt = connection.prepareStatement(query)){
+            stmt.setFloat(1, guitar.getGuitar_Price());
+            stmt.setString(2, guitar.getGuitar_Condition());
+            stmt.setString(3, guitar.getGuitar_Status());
+            stmt.setInt(4, guitar.getModelID());
+            stmt.setInt(5, guitar.getLocation_ID());
+
+            stmt.executeUpdate();
+        }
+    }
 
 	public void addEmployee(Employee employee) throws SQLException {
 		String query = "INSERT INTO Employee " +
