@@ -187,4 +187,22 @@ public class Database {
 			stmt.executeUpdate();
 		}
 	}
+
+	public void updateEmployee(Employee employee) throws SQLException {
+		String query = "UPDATE Employee SET "
+				+ "Employee_FName = ?, Employee_LName = ?, " +
+				"Employee_Salary = ?, Location_ID = ? " +
+				"WHERE Employee_ID = ?";
+
+		try (PreparedStatement stmt = connection.prepareStatement(query)) {
+
+			stmt.setString(1, employee.getEmployee_FName());
+			stmt.setString(2, employee.getEmployee_LName());
+			stmt.setFloat(3, employee.getEmployee_Salary());
+			stmt.setInt(4, employee.getLocation_ID());
+			stmt.setInt(5, employee.getEmployee_ID());
+
+			stmt.executeUpdate();
+		}
+	}
 }

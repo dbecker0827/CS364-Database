@@ -67,8 +67,11 @@ public class GUI extends JFrame {
 
 			JTable table = new JTable(data, columns);
 			table.setDefaultEditor(Object.class, null);
+			table.setRowSelectionAllowed(true);
+			table.setColumnSelectionAllowed(false);
+			table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-			String[] options = {"Add Employee", "Close"};
+			String[] options = {"Add Employee", "Edit Employee", "Close"};
 
 			int choice = JOptionPane.showOptionDialog(
 					this,
@@ -80,6 +83,16 @@ public class GUI extends JFrame {
 
 			if (choice == 0) {
 				addEmployee(location);
+			} else if (choice == 1) {
+				int selectedRow = table.getSelectedRow();
+
+				if (selectedRow == -1) {
+					JOptionPane.showMessageDialog(this, "Please select an employee");
+					return;
+				}
+
+				Employee employee = employees.get(selectedRow);
+				editEmployee(employee);
 			}
 
 		} catch (SQLException e) {
@@ -131,6 +144,53 @@ public class GUI extends JFrame {
 
 				JOptionPane.showMessageDialog(this, "Invalid employee Info");
 
+			} catch (SQLException e) {
+				JOptionPane.showMessageDialog(this, e.getMessage());
+			}
+		}
+	}
+
+	private void editEmployee(Employee employee) {
+		JTextField firstName = new JTextField(employee.getEmployee_FName());
+		JTextField lastName = new JTextField(employee.getEmployee_LName());
+		JTextField salary = new JTextField(String.valueOf(employee.getEmployee_Salary()));
+
+		JPanel panel = new JPanel(new GridLayout(0, 2));
+
+		panel.add(new JLabel("First Name"));
+		panel.add(firstName);
+
+		panel.add(new JLabel("Last Name"));
+		panel.add(lastName);
+
+		panel.add(new JLabel("Salary"));
+		panel.add(salary);
+
+		int result = JOptionPane.showConfirmDialog(this, panel, "Edit Employee", JOptionPane.OK_CANCEL_OPTION);
+
+		if (result == JOptionPane.OK_OPTION) {
+			try {
+				String fName = firstName.getText().trim();
+				String lName = lastName.getText().trim();
+				float pay = Float.parseFloat(salary.getText());
+
+				if (fName.isEmpty() || lName.isEmpty() || pay < 0) {
+					JOptionPane.showMessageDialog(this, "Invalid employee Info");
+					return;
+				}
+
+				employee.setEmployee_FName(fName);
+				employee.setEmployee_LName(lName);
+				employee.setEmployee_Salary(pay);
+
+				db.updateEmployee(employee);
+
+				JOptionPane.showMessageDialog(this, "Employee Edited Successfully");
+
+			}
+
+			catch (NumberFormatException e) {
+				JOptionPane.showMessageDialog(this, "Invalid employee Info");
 			} catch (SQLException e) {
 				JOptionPane.showMessageDialog(this, e.getMessage());
 			}
