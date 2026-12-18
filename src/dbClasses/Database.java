@@ -225,7 +225,32 @@ public class Database {
 		}
 
 		return guitars;
+	}
 
+	public ArrayList<Object[]> getLocationsOverFiveEmployees() throws SQLException {
+		ArrayList<Object[]> locations = new ArrayList<>();
+
+		String query = """
+            SELECT Location.Location_ID, Location_StreetAddress,
+                   COUNT(Employee_ID) AS Employee_Count
+            FROM Location
+            JOIN Employee ON Location.Location_ID = Employee.Location_ID
+            GROUP BY Location.Location_ID, Location_StreetAddress
+            HAVING COUNT(Employee_ID) > 5
+            """;
+
+		try (PreparedStatement stmt = connection.prepareStatement(query);
+			ResultSet results = stmt.executeQuery()) {
+
+			while (results.next()) {
+				locations.add(new Object[]{
+						results.getInt("Location_ID"),
+						results.getString("Location_StreetAddress"),
+						results.getInt("Employee_Count")
+				});
+			}
+		}
+		return locations;
 	}
 
     public void addGuitar(Guitar guitar) throws SQLException{
