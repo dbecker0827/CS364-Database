@@ -54,6 +54,27 @@ public class Database {
         }
     }
 
+    public ArrayList<Employee> GetAboveAverageSalary() throws SQLException{
+        ArrayList<Employee> emps = new ArrayList<>();
+
+        String query = "SELECT Employee_ID, Employee_FName, Employee_LName, Employee_Salary, Location_ID FROM Employee WHERE Employee_Salary > (SELECT AVG(Employee_Salary) FROM Employee) ORDER BY Employee_Salary DESC";
+        PreparedStatement stmt = connection.prepareStatement(query);
+
+        ResultSet results = stmt.executeQuery();
+
+        while(results.next()){
+            Employee e = new Employee(
+              results.getInt("Employee_ID"),
+              results.getString("Employee_FName"),
+                    results.getString("Employee_LName"),
+                    results.getFloat("Employee_Salary"),
+                    results.getInt("Location_ID")
+            );
+            emps.add(e);
+        }
+        return emps;
+    }
+
     public ArrayList<SalaryLocation> GetTenHighestPaid() throws SQLException{
         ArrayList<SalaryLocation> salLocs = new ArrayList<>();
 

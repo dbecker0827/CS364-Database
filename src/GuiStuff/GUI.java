@@ -60,9 +60,47 @@ public class GUI extends JFrame {
 
 		buttonPanel.add(highestPaid);
 
+		JButton higherThanAverage = new JButton("Employees with higher than average salary");
+		higherThanAverage.addActionListener(e -> showHigherThanAverageSalary());
+
+		buttonPanel.add(higherThanAverage);
+
 		add(buttonPanel, BorderLayout.SOUTH);
 
 		setVisible(true);
+	}
+
+	private void showHigherThanAverageSalary(){
+		try{
+			ArrayList<Employee> employees = db.GetAboveAverageSalary();
+			String[] columns = {"ID", "First Name", "Last Name", "Salary"};
+
+			Object[][] data = new Object[employees.size()][4];
+
+			for (int i = 0; i < employees.size(); i++) {
+				Employee emp = employees.get(i);
+
+				data[i][0] = emp.getEmployee_ID();
+				data[i][1] = emp.getEmployee_FName();
+				data[i][2] = emp.getEmployee_LName();
+				data[i][3] = emp.getEmployee_Salary();
+			}
+
+			JTable table = new JTable(data, columns);
+			table.setDefaultEditor(Object.class, null);
+			table.setRowSelectionAllowed(true);
+			table.setColumnSelectionAllowed(false);
+			table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+			JOptionPane.showMessageDialog(
+					this,
+					new JScrollPane(table),
+					"Employees who make above average salary",
+					JOptionPane.PLAIN_MESSAGE);
+		}catch (Exception e){
+			System.out.println(e.getMessage());
+		}
+
 	}
 
 	private void showTop10HighestPaid(){
