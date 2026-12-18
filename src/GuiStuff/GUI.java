@@ -51,8 +51,38 @@ public class GUI extends JFrame {
 			System.out.println(e.getMessage());
 		}
 
+		JPanel buttonPanel = new JPanel();
+
+		JButton top10Button = new JButton("Top 10 Most Expensive Guitars");
+		top10Button.addActionListener(e -> showTop10Guitars());
+
+		buttonPanel.add(top10Button);
+
+		add(buttonPanel, BorderLayout.SOUTH);
 
 		setVisible(true);
+	}
+
+	private void showTop10Guitars() {
+		try {
+			ArrayList<Object[]> guitars = db.getTop10Guitars();
+
+			String[] columns = {"Brand", "Model", "Price"};
+
+			Object[][] data = guitars.toArray(new Object[0][]);
+
+			JTable table = new JTable(data, columns);
+			table.setDefaultEditor(Object.class, null);
+
+			JOptionPane.showMessageDialog(
+					this,
+					new JScrollPane(table),
+					"Top 10 Most Expensive Guitars",
+					JOptionPane.PLAIN_MESSAGE);
+
+		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage());
+		}
 	}
 
 	//displays a table with selectable rows, one for each employee in a given location

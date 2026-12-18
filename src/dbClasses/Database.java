@@ -171,6 +171,38 @@ public class Database {
 			return employees;
 		}
 	}
+
+	public ArrayList<Object[]> getTop10Guitars() throws SQLException {
+		ArrayList<Object[]> guitars = new ArrayList<>();
+
+		String query = """
+			SELECT Model_Brand, Model_Name, Guitar_Price
+			FROM (
+				SELECT Model_Brand, Model_Name, Guitar_Price
+				FROM Guitar
+				JOIN Model ON Guitar.ModelID = Model.ModelID
+				ORDER BY Guitar_Price DESC, Guitar_ID
+				LIMIT 10
+			) AS TopGuitars
+			ORDER BY Model_Brand, Guitar_Price DESC
+			""";
+
+		try (PreparedStatement stmt = connection.prepareStatement(query);) {
+			ResultSet results = stmt.executeQuery();
+
+			while (results.next()) {
+				guitars.add(new Object[]{
+						results.getString("Model_Brand"),
+						results.getString("Model_Name"),
+						results.getString("Guitar_Price")
+				});
+			}
+		}
+
+		return guitars;
+
+	}
+
     public void addGuitar(Guitar guitar) throws SQLException{
         String query = "INSERT INTO Guitar " +
                 "(Guitar_Price, Guitar_Condition, Guitar_Status, ModelID, Location_ID)" +
