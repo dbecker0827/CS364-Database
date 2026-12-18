@@ -7,6 +7,7 @@ import dbClasses.Employee;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.sql.SQLException;
 
@@ -229,7 +230,8 @@ public class GUI extends JFrame {
 		try {
 			db.deleteEmployee(employee);
 		}catch (Exception e){
-			System.out.println(e.getMessage());
+			System.out.println(e.toString());
+			JOptionPane.showMessageDialog(this, "You cannot delete this employee due to a foreign key constraint.");
 		}
 		//delete the employee from the db
 		//handle updating the list that is displayed.
