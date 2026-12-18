@@ -1,9 +1,6 @@
 package GuiStuff;
 
-import dbClasses.Guitar;
-import dbClasses.Location;
-import dbClasses.Database;
-import dbClasses.Employee;
+import dbClasses.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -51,9 +48,44 @@ public class GUI extends JFrame {
 		}
 
 
+		JButton button = new JButton();
+		button.setText("Select the ten highest paid employees grouped by location");
+
+		button.setPreferredSize(new Dimension(200,150));
+
+		button.setFont(new Font("Ariel", Font.BOLD, 18));
+		button.setBackground(Color.WHITE);
+		button.setForeground(Color.BLACK);
+
+		button.setFocusPainted(false);
+		button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+		button.setBorder(BorderFactory.createLineBorder(
+				Color.LIGHT_GRAY, 2
+		));
+
+		button.addActionListener(e -> {
+			showTenHighestPaid();
+		});
+
+
+		locationPanel.add(button);
 		setVisible(true);
 	}
 
+	private void showTenHighestPaid(){
+		try{
+			ArrayList<SalaryLocation> salLocs = db.GetTenHighestPaid();
+			String[] columns = {"Location ID", "Highest Salary"};
+			Object[][] data = new Object[][];
+		} catch (Exception e){
+			System.out.println(e.getMessage());
+		}
+
+		//make the table to display
+
+
+	}
 	//displays a table with selectable rows, one for each employee in a given location
 	private void showEmployees(Location location) {
 		try {

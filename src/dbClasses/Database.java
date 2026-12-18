@@ -54,6 +54,31 @@ public class Database {
         }
     }
 
+    public ArrayList<SalaryLocation> GetTenHighestPaid() throws SQLException{
+        ArrayList<SalaryLocation> salLocs = new ArrayList<>();
+
+        String query = "SELECT Location_ID, MAX(Employee_Salary) AS Highest_Salary " +
+                "FROM Employee " +
+                "GROUP BY Location_ID " +
+                "ORDER BY Highest_Salary DESC " +
+                "LIMIT 10";
+        PreparedStatement stmt = connection.prepareStatement(query);
+
+        ResultSet results = stmt.executeQuery();
+
+        while(results.next()){
+            SalaryLocation salLoc = new SalaryLocation(
+                    results.getInt("Location_ID"),
+                    results.getFloat("Highest_Salary")
+            );
+            salLocs.add(salLoc);
+        }
+
+
+
+        return salLocs;
+    }
+
     //simple get functions
 
     public Customer getCustomerByID(int id) throws SQLException {
