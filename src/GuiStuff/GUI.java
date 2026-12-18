@@ -55,6 +55,8 @@ public class GUI extends JFrame {
 
 		buttonPanel.add(top10Button);
 
+		buttonPanel.add(top10Button);
+
 		JButton highestPaid = new JButton("Top 10 Highest Paid Employees by Location");
 		highestPaid.addActionListener(e -> showTop10HighestPaid());
 
@@ -64,6 +66,11 @@ public class GUI extends JFrame {
 		higherThanAverage.addActionListener(e -> showHigherThanAverageSalary());
 
 		buttonPanel.add(higherThanAverage);
+
+		JButton locationButton = new JButton("Location With Over 5 Employees");
+		locationButton.addActionListener(e -> showLocationsOverFiveEmployees());
+
+		buttonPanel.add(locationButton);
 
 		add(buttonPanel, BorderLayout.SOUTH);
 
@@ -150,6 +157,27 @@ public class GUI extends JFrame {
 					"Top 10 Most Expensive Guitars",
 					JOptionPane.PLAIN_MESSAGE);
 
+		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage());
+		}
+	}
+
+	private void showLocationsOverFiveEmployees() {
+		try {
+			ArrayList<Object[]> locations = db.getLocationsOverFiveEmployees();
+
+			String[] coloumns = {"Location ID", "Street Address", "Employee Count" };
+
+			Object[][] data = locations.toArray(new Object[0][]);
+
+			JTable table = new JTable(data, coloumns);
+			table.setDefaultEditor(Object.class, null);
+
+			JOptionPane.showMessageDialog(
+					this,
+					new JScrollPane(table),
+					"Locations With Over 5 Employees",
+					JOptionPane.PLAIN_MESSAGE);
 		} catch (SQLException e) {
 			JOptionPane.showMessageDialog(this, e.getMessage());
 		}
