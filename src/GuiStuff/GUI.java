@@ -1,9 +1,6 @@
 package GuiStuff;
 
-import dbClasses.Guitar;
-import dbClasses.Location;
-import dbClasses.Database;
-import dbClasses.Employee;
+import dbClasses.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -58,9 +55,44 @@ public class GUI extends JFrame {
 
 		buttonPanel.add(top10Button);
 
+		JButton highestPaid = new JButton("Top 10 Highest Paid Employees by Location");
+		highestPaid.addActionListener(e -> showTop10HighestPaid());
+
+		buttonPanel.add(highestPaid);
+
 		add(buttonPanel, BorderLayout.SOUTH);
 
 		setVisible(true);
+	}
+
+	private void showTop10HighestPaid(){
+		try {
+			ArrayList<SalaryLocation> highestPaid = db.GetTenHighestPaid();
+
+			String[] columns = {"Location ID", "Highest Salary"};
+
+
+			Object[][] data = new Object[highestPaid.size()][columns.length];
+
+			for (int i = 0; i < highestPaid.size(); i++) {
+				SalaryLocation location = highestPaid.get(i);
+
+				data[i][0] = location.getLoc();
+				data[i][1] = location.getSal();
+			}
+
+			JTable table = new JTable(data, columns);
+			table.setDefaultEditor(Object.class, null);
+
+			JOptionPane.showMessageDialog(
+					this,
+					new JScrollPane(table),
+					"Top 10 Highest paid by Location",
+					JOptionPane.PLAIN_MESSAGE);
+
+		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage());
+		}
 	}
 
 	private void showTop10Guitars() {
