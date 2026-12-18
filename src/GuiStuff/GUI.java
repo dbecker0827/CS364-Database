@@ -1,9 +1,13 @@
 package GuiStuff;
 
-import dbClasses.*;
+import dbClasses.Guitar;
+import dbClasses.Location;
+import dbClasses.Database;
+import dbClasses.Employee;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.sql.SQLException;
 
@@ -47,45 +51,40 @@ public class GUI extends JFrame {
 			System.out.println(e.getMessage());
 		}
 
+		JPanel buttonPanel = new JPanel();
 
-		JButton button = new JButton();
-		button.setText("Select the ten highest paid employees grouped by location");
+		JButton top10Button = new JButton("Top 10 Most Expensive Guitars");
+		top10Button.addActionListener(e -> showTop10Guitars());
 
-		button.setPreferredSize(new Dimension(200,150));
+		buttonPanel.add(top10Button);
 
-		button.setFont(new Font("Ariel", Font.BOLD, 18));
-		button.setBackground(Color.WHITE);
-		button.setForeground(Color.BLACK);
+		add(buttonPanel, BorderLayout.SOUTH);
 
-		button.setFocusPainted(false);
-		button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-		button.setBorder(BorderFactory.createLineBorder(
-				Color.LIGHT_GRAY, 2
-		));
-
-		button.addActionListener(e -> {
-			showTenHighestPaid();
-		});
-
-
-		locationPanel.add(button);
 		setVisible(true);
 	}
 
-	private void showTenHighestPaid(){
-		try{
-			//ArrayList<SalaryLocation> salLocs = db.GetTenHighestPaid();
-			String[] columns = {"Location ID", "Highest Salary"};
-			//Object[][] data = new Object[][];
-		} catch (Exception e){
-			System.out.println(e.getMessage());
+	private void showTop10Guitars() {
+		try {
+			ArrayList<Object[]> guitars = db.getTop10Guitars();
+
+			String[] columns = {"Brand", "Model", "Price"};
+
+			Object[][] data = guitars.toArray(new Object[0][]);
+
+			JTable table = new JTable(data, columns);
+			table.setDefaultEditor(Object.class, null);
+
+			JOptionPane.showMessageDialog(
+					this,
+					new JScrollPane(table),
+					"Top 10 Most Expensive Guitars",
+					JOptionPane.PLAIN_MESSAGE);
+
+		} catch (SQLException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage());
 		}
-
-		//make the table to display
-
-
 	}
+
 	//displays a table with selectable rows, one for each employee in a given location
 	private void showEmployees(Location location) {
 		try {
@@ -261,7 +260,8 @@ public class GUI extends JFrame {
 		try {
 			db.deleteEmployee(employee);
 		}catch (Exception e){
-			System.out.println(e.getMessage());
+			System.out.println(e.toString());
+			JOptionPane.showMessageDialog(this, "You cannot delete this employee due to a foreign key constraint.");
 		}
 		//delete the employee from the db
 		//handle updating the list that is displayed.
