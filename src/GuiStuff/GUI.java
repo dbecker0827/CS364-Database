@@ -75,9 +75,9 @@ public class GUI extends JFrame {
 
 	private void showTenHighestPaid(){
 		try{
-			ArrayList<SalaryLocation> salLocs = db.GetTenHighestPaid();
+			//ArrayList<SalaryLocation> salLocs = db.GetTenHighestPaid();
 			String[] columns = {"Location ID", "Highest Salary"};
-			Object[][] data = new Object[][];
+			//Object[][] data = new Object[][];
 		} catch (Exception e){
 			System.out.println(e.getMessage());
 		}
