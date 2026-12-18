@@ -72,7 +72,7 @@ public class GUI extends JFrame {
 			table.setColumnSelectionAllowed(false);
 			table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-			String[] options = {"Add Employee", "Edit Employee", "Add Guitar", "Close"};
+			String[] options = {"Add Employee", "Edit Employee", "Delete Employee", "Add Guitar", "Close"};
 
 			int choice = JOptionPane.showOptionDialog(
 					this,
@@ -95,7 +95,12 @@ public class GUI extends JFrame {
 				Employee employee = employees.get(selectedRow);
 				editEmployee(employee);
 			} else if(choice == 2){
+				int selectedRow = table.getSelectedRow();
+				Employee e = employees.get(selectedRow);
+				deleteEmployee(e);
+			} else if(choice == 3){
 				addGuitar(location);
+
 			}
 
 		} catch (SQLException e) {
@@ -200,6 +205,23 @@ public class GUI extends JFrame {
 				JOptionPane.showMessageDialog(this, e.getMessage());
 			}
 		}
+	}
+	private void editGuitar(Guitar guitar){
+
+	}
+
+	private void deleteEmployee(Employee employee){
+		int id = employee.getEmployee_ID();
+		System.out.println(id);
+
+		try {
+			db.deleteEmployee(employee);
+		}catch (Exception e){
+			System.out.println(e.getMessage());
+		}
+		//delete the employee from the db
+		//handle updating the list that is displayed.
+
 	}
 
 	private void editEmployee(Employee employee) {

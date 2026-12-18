@@ -186,6 +186,15 @@ public class Database {
         }
     }
 
+    public void deleteEmployee(Employee employee) throws SQLException{
+        String query = "DELETE FROM Employee WHERE Employee_ID = ?";
+
+        try(PreparedStatement stmt = connection.prepareStatement(query)){
+            stmt.setInt(1, employee.getEmployee_ID());
+            stmt.executeUpdate();
+        }
+    }
+
 	public void addEmployee(Employee employee) throws SQLException {
 		String query = "INSERT INTO Employee " +
 				"(Employee_FName, Employee_LName, Employee_Salary, Location_ID) " +
