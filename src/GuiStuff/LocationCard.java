@@ -6,6 +6,7 @@ import dbClasses.Location;
 import javax.swing.*;
 import java.awt.*;
 
+//location cards are buttons used as the main way of interacting with the locations dashboard.
 public class LocationCard extends JButton {
     private Location location;
 
@@ -26,6 +27,7 @@ public class LocationCard extends JButton {
                 Color.LIGHT_GRAY, 2
         ));
 
+        //click event handler
         addActionListener(e -> {
             System.out.println(location.getLocation_StreetAddress());
         });

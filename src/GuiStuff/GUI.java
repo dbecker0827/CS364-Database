@@ -20,11 +20,15 @@ public class GUI extends JFrame {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
 
+		//sets up the home page
+
 		JPanel locationPanel = new JPanel();
 
 		locationPanel.setLayout(new GridLayout(0, 3, 15, 15));
 
 		locationPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+		//for each location, make a location card button
 
 		ArrayList<Location> locations = null;
 		try {
@@ -33,6 +37,7 @@ public class GUI extends JFrame {
 			for (Location l : locations) {
 				LocationCard card = new LocationCard(l);
 
+				//handle showing employee information when a location card is clicked.
 				card.addActionListener(e -> showEmployees(l));
 
 				locationPanel.add(card);
@@ -49,6 +54,7 @@ public class GUI extends JFrame {
 		setVisible(true);
 	}
 
+	//displays a table with selectable rows, one for each employee in a given location
 	private void showEmployees(Location location) {
 		try {
 			ArrayList<Employee> employees = db.getEmployeesByLocation(location.getLocation_ID());
@@ -87,6 +93,7 @@ public class GUI extends JFrame {
 			} else if (choice == 1) {
 				int selectedRow = table.getSelectedRow();
 
+				//this means there was no employee selected but the user still pressed edit or delete
 				if (selectedRow == -1) {
 					JOptionPane.showMessageDialog(this, "Please select an employee");
 					return;
@@ -96,6 +103,13 @@ public class GUI extends JFrame {
 				editEmployee(employee);
 			} else if(choice == 2){
 				int selectedRow = table.getSelectedRow();
+
+				//this means there was no employee selected but the user still pressed edit or delete
+				if (selectedRow == -1) {
+					JOptionPane.showMessageDialog(this, "Please select an employee");
+					return;
+				}
+
 				Employee e = employees.get(selectedRow);
 				deleteEmployee(e);
 			} else if(choice == 3){
@@ -133,9 +147,10 @@ public class GUI extends JFrame {
 		int result = JOptionPane.showConfirmDialog(
 				this,
 				panel,
-				"add Guitar",
+				"Add Guitar",
 				JOptionPane.OK_CANCEL_OPTION);
 
+		//create the actual guitar object without ID, then add it to the db
 		if(result == JOptionPane.OK_OPTION){
 			try{
 				float price = Float.parseFloat(GuitarPrice.getText());
@@ -205,9 +220,6 @@ public class GUI extends JFrame {
 				JOptionPane.showMessageDialog(this, e.getMessage());
 			}
 		}
-	}
-	private void editGuitar(Guitar guitar){
-
 	}
 
 	private void deleteEmployee(Employee employee){
